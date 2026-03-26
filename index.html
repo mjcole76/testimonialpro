@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestimonialPro - Get Testimonials From Clients in One Click</title>
+    <meta name="description" content="Send a link. Client fills a form. Get beautiful testimonial cards. No awkward asking. $29 one-time. Free trial.">
+    <link rel="canonical" href="https://testimonialpro.com">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f9fafb;
+            color: #111827;
+            line-height: 1.6;
+        }
+        
+        /* Landing Page */
+        .hero {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .cta-button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+        
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #1e40af;
+        }
+        
+        .feature p {
+            color: #6b7280;
+        }
+        
+        /* App */
+        .app {
+            display: none;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .app.active {
+            display: block;
+        }
+        
+        .app-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .app-header h2 {
+            font-size: 1.75rem;
+            color: #1e40af;
+        }
+        
+        .new-request-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .new-request-btn:hover {
+            background: #059669;
+        }
+        
+        /* Request Form */
+        .request-form {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .request-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e40af;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-primary {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: #1e3a8a;
+        }
+        
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+        
+        /* Testimonial Link Display */
+        .link-display {
+            display: none;
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .link-display.active {
+            display: block;
+        }
+        
+        .link-url {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 1.125rem;
+            word-break: break-all;
+            margin: 1rem 0;
+        }
+        
+        .copy-button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .copy-button:hover {
+            background: #059669;
+        }
+        
+        /* Dashboard */
+        .testimonials-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stars {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-text {
+            font-family: 'Lora', serif;
+            font-size: 1.125rem;
+            color: #374151;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .testimonial-text:before {
+            content: '"';
+        }
+        
+        .testimonial-text:after {
+            content: '"';
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-info {
+            flex: 1;
+        }
+        
+        .author-name {
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .author-role {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        .testimonial-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            border: none;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-approve {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-export {
+            background: #1e40af;
+            color: white;
+        }
+        
+        /* Public Form */
+        .public-form {
+            display: none;
+            min-height: 100vh;
+            background: #f9fafb;
+            padding: 2rem;
+        }
+        
+        .public-form.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .form-container h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #1e40af;
+        }
+        
+        .form-container .subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        
+        .rating-input {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .star {
+            cursor: pointer;
+            color: #d1d5db;
+            transition: color 0.2s;
+        }
+        
+        .star.active {
+            color: #fbbf24;
+        }
+        
+        .char-count {
+            text-align: right;
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .submit-button {
+            width: 100%;
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .submit-button:hover {
+            background: #1e3a8a;
+        }
+        
+        .submit-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        /* Thank You */
+        .thank-you {
+            display: none;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .thank-you.active {
+            display: block;
+        }
+        
+        .thank-you h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing">
+        <div class="hero">
+            <h1>Get Testimonials From Clients<br>In One Click</h1>
+            <p>Send a link. They fill a form. You get beautiful testimonial cards. No awkward asking.</p>
+            <button class="cta-button" onclick="showApp()">Try Free - No Credit Card</button>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔗</div>
+                <h3>One-Click Request Links</h3>
+                <p>Generate a unique link for each client. Send via email, Slack, or text. They click and fill out a simple form in 60 seconds.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">⭐</div>
+                <h3>Auto-Formatted Cards</h3>
+                <p>Raw text becomes beautiful testimonial cards instantly. Includes ratings, photos, and client info. No design needed.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📤</div>
+                <h3>Export Anywhere</h3>
+                <p>Download as image for social media. Copy as text for your website. Embed with one line of code.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Dashboard -->
+    <div class="app" id="app">
+        <div class="app-header">
+            <h2>TestimonialPro</h2>
+            <button class="new-request-btn" onclick="showRequestForm()">+ New Request</button>
+        </div>
+
+        <!-- Request Form -->
+        <div class="request-form" id="requestForm">
+            <h3 style="margin-bottom: 1.5rem;">Request Testimonial</h3>
+            
+            <div class="form-group">
+                <label for="clientName">Client Name</label>
+                <input type="text" id="clientName" placeholder="Sarah Chen" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="clientEmail">Client Email (optional)</label>
+                <input type="email" id="clientEmail" placeholder="sarah@example.com">
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-primary" onclick="generateLink()">Generate Link</button>
+                <button class="btn-secondary" onclick="hideRequestForm()">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Link Display -->
+        <div class="link-display" id="linkDisplay">
+            <h3>✅ Link Generated!</h3>
+            <p>Send this link to your client:</p>
+            <div class="link-url" id="linkUrl"></div>
+            <button class="copy-button" onclick="copyLink()">Copy Link</button>
+            <p style="margin-top: 1rem; color: #6b7280; font-size: 0.875rem;">They'll fill out a simple form and you'll see the testimonial here.</p>
+        </div>
+
+        <!-- Testimonials Grid -->
+        <div class="testimonials-grid" id="testimonialsGrid">
+            <!-- Sample testimonials will appear here -->
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-text">Working with this team was amazing. They delivered exactly what we needed, on time and on budget. Highly recommend!</div>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <div class="author-name">Sarah Chen</div>
+                        <div class="author-role">Designer at Acme Inc</div>
+                    </div>
+                </div>
+                <div class="testimonial-actions">
+                    <button class="btn-small btn-export" onclick="exportCard(0)">Export as Image</button>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-text">Excellent work! The project exceeded our expectations. Great communication throughout the process.</div>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <div class="author-name">John Smith</div>
+                        <div class="author-role">Founder at StartupXYZ</div>
+                    </div>
+                </div>
+                <div class="testimonial-actions">
+                    <button class="btn-small btn-export" onclick="exportCard(1)">Export as Image</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Testimonial Form -->
+    <div class="public-form" id="publicForm">
+        <div class="form-container">
+            <h2>Share Your Feedback</h2>
+            <p class="subtitle">Your feedback helps us improve. Takes 60 seconds.</p>
+            
+            <div class="form-group">
+                <label>How would you rate your experience?</label>
+                <div class="rating-input" id="ratingInput">
+                    <span class="star" data-rating="1" onclick="setRating(1)">★</span>
+                    <span class="star" data-rating="2" onclick="setRating(2)">★</span>
+                    <span class="star" data-rating="3" onclick="setRating(3)">★</span>
+                    <span class="star" data-rating="4" onclick="setRating(4)">★</span>
+                    <span class="star" data-rating="5" onclick="setRating(5)">★</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="testimonialText">Your Testimonial</label>
+                <textarea id="testimonialText" rows="4" placeholder="Share your experience working together..." oninput="updateCharCount()"></textarea>
+                <div class="char-count" id="charCount">0 / 500</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="authorName">Your Name</label>
+                <input type="text" id="authorName" placeholder="Sarah Chen">
+            </div>
+            
+            <div class="form-group">
+                <label for="authorRole">Your Role & Company (optional)</label>
+                <input type="text" id="authorRole" placeholder="Designer at Acme Inc">
+            </div>
+            
+            <button class="submit-button" onclick="submitTestimonial()" id="submitBtn">Submit Testimonial</button>
+        </div>
+    </div>
+
+    <!-- Thank You Page -->
+    <div class="thank-you" id="thankYou">
+        <h2>🎉</h2>
+        <h2>Thank You!</h2>
+        <p style="font-size: 1.25rem; color: #6b7280; margin-top: 1rem;">Your feedback has been submitted.</p>
+    </div>
+
+    <script>
+        let currentRating = 0;
+        let testimonials = [];
+
+        // Show app
+        function showApp() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('app').classList.add('active');
+        }
+
+        // Show request form
+        function showRequestForm() {
+            document.getElementById('requestForm').classList.add('active');
+            document.getElementById('linkDisplay').classList.remove('active');
+        }
+
+        // Hide request form
+        function hideRequestForm() {
+            document.getElementById('requestForm').classList.remove('active');
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientEmail').value = '';
+        }
+
+        // Generate link
+        function generateLink() {
+            const clientName = document.getElementById('clientName').value;
+            if (!clientName) {
+                alert('Please enter client name');
+                return;
+            }
+
+            // Generate random code
+            const code = Math.random().toString(36).substring(2, 8);
+            const link = window.location.href.split('?')[0] + '?t=' + code;
+
+            // Show link
+            document.getElementById('linkUrl').textContent = link;
+            document.getElementById('requestForm').classList.remove('active');
+            document.getElementById('linkDisplay').classList.add('active');
+
+            // Store client info
+            localStorage.setItem('testimonial_' + code, JSON.stringify({
+                client: clientName,
+                email: document.getElementById('clientEmail').value,
+                created: new Date().toISOString()
+            }));
+        }
+
+        // Copy link
+        function copyLink() {
+            const linkText = document.getElementById('linkUrl').textContent;
+            navigator.clipboard.writeText(linkText).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+
+        // Rating system
+        function setRating(rating) {
+            currentRating = rating;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Update character count
+        function updateCharCount() {
+            const text = document.getElementById('testimonialText').value;
+            document.getElementById('charCount').textContent = text.length + ' / 500';
+            
+            // Enable/disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = text.length < 50;
+        }
+
+        // Submit testimonial
+        function submitTestimonial() {
+            const text = document.getElementById('testimonialText').value;
+            const name = document.getElementById('authorName').value;
+            const role = document.getElementById('authorRole').value;
+
+            if (!currentRating || text.length < 50 || !name) {
+                alert('Please fill in all required fields (rating, testimonial, name)');
+                return;
+            }
+
+            // Save testimonial
+            const testimonial = {
+                rating: currentRating,
+                text: text,
+                name: name,
+                role: role,
+                date: new Date().toISOString()
+            };
+
+            testimonials.push(testimonial);
+            localStorage.setItem('testimonials', JSON.stringify(testimonials));
+
+            // Show thank you
+            document.getElementById('publicForm').classList.remove('active');
+            document.getElementById('thankYou').classList.add('active');
+        }
+
+        // Export card
+        function exportCard(index) {
+            alert('Export functionality will download testimonial as image (1200x630 PNG).\n\nIn production, this uses html2canvas library to convert the card to an image.');
+        }
+
+        // Check if we're on a testimonial link
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('t')) {
+                // Show public form
+                document.getElementById('landing').style.display = 'none';
+                document.getElementById('publicForm').classList.add('active');
+                
+                // Load client info if available
+                const code = params.get('t');
+                const data = localStorage.getItem('testimonial_' + code);
+                if (data) {
+                    const info = JSON.parse(data);
+                    document.querySelector('.form-container .subtitle').textContent = 
+                        `${info.client} requested your feedback. Takes 60 seconds.`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
